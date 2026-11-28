@@ -2,7 +2,7 @@
    KRUSHICONNECT AI - PREMIUM POSTER ENGINE
 ========================================== */
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://krushiconnect-ai.onrender.com";
 
 const canvas = document.getElementById("posterCanvas");
 const ctx = canvas.getContext("2d");

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Premium Poster Studio | KrushiConnect AI</title>
+
+    <link rel="stylesheet" href="poster.css">
+
+    <link rel="icon" href="data:,">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <h2>🌾 KrushiConnect AI</h2>
+
+            <p>From Farm to Feed</p>
+
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="poster.html" class="active">
+                🎨 Poster Studio
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <h3>🌱 Create. Promote. Grow.</h3>
+
+            <p>
+                Empowering farmers with
+                smart digital marketing.
+            </p>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HERO SECTION -->
+
+        <header class="studio-header">
+
+            <div class="hero-content">
+
+                <span class="premium-badge">
+                    ✨ PREMIUM CREATIVE STUDIO
+                </span>
+
+                <h1>
+                    Design Beautiful.
+                    <br>
+                    Market Smarter.
+                </h1>
+
+                <p>
+                    Transform your farm products into
+                    stunning marketing posters in seconds.
+                </p>
+
+                <div class="hero-tags">
+
+                    <span>✓ Free Templates</span>
+
+                    <span>✓ Multilingual</span>
+
+                    <span>✓ HD Export</span>
+
+                </div>
+
+            </div>
+
+            <div class="hero-decoration">
+                🎨
+            </div>
+
+        </header>
+
+        <!-- TEMPLATE GALLERY -->
+
+        <section class="panel template-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        STEP 01
+                    </span>
+
+                    <h2>Choose Your Creative Style</h2>
+
+                    <p>
+                        Select a professionally inspired
+                        poster theme.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="template-grid">
+
+                <button type="button"
+                        class="template-card nature active"
+                        data-template="nature"
+                        onclick="selectTemplate('nature')">
+
+                    <div class="template-preview">
+
+                        <span>🌿</span>
+
+                        <h3>ORGANIC</h3>
+
+                        <p>Fresh From Farm</p>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <strong>Organic Fresh</strong>
+
+                        <small>Natural & Elegant</small>
+
+                    </div>
+
+                </button>
+
+                <button type="button"
+                        class="template-card premium"
+                        data-template="premium"
+                        onclick="selectTemplate('premium')">
+
+                    <div class="template-preview">
+
+                        <span>👑</span>
+
+                        <h3>PREMIUM</h3>
+
+                        <p>Exceptional Quality</p>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <strong>Royal Premium</strong>
+
+                        <small>Luxury & Gold</small>
+
+                    </div>
+
+                </button>
+
+                <button type="button"
+                        class="template-card modern"
+                        data-template="modern"
+                        onclick="selectTemplate('modern')">
+
+                    <div class="template-preview">
+
+                        <span>🍊</span>
+
+                        <h3>FRESH</h3>
+
+                        <p>Colour Your Day</p>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <strong>Fresh & Colorful</strong>
+
+                        <small>Bright & Modern</small>
+
+                    </div>
+
+                </button>
+
+                <button type="button"
+                        class="template-card festival"
+                        data-template="festival"
+                        onclick="selectTemplate('festival')">
+
+                    <div class="template-preview">
+
+                        <span>🪔</span>
+
+                        <h3>FESTIVAL</h3>
+
+                        <p>Celebrate Together</p>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <strong>Festival Special</strong>
+
+                        <small>Traditional & Festive</small>
+
+                    </div>
+
+                </button>
+
+                <button type="button"
+                        class="template-card farmer"
+                        data-template="farmer"
+                        onclick="selectTemplate('farmer')">
+
+                    <div class="template-preview">
+
+                        <span>🚜</span>
+
+                        <h3>OUR FARM</h3>
+
+                        <p>Rooted In Tradition</p>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <strong>Farmer's Story</strong>
+
+                        <small>Authentic & Rustic</small>
+
+                    </div>
+
+                </button>
+
+                <button type="button"
+                        class="template-card sale"
+                        data-template="sale"
+                        onclick="selectTemplate('sale')">
+
+                    <div class="template-preview">
+
+                        <span>🔥</span>
+
+                        <h3>BIG SALE</h3>
+
+                        <p>Special Offer</p>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <strong>Super Sale</strong>
+
+                        <small>Bold & Promotional</small>
+
+                    </div>
+
+                </button>
+
+            </div>
+
+            <input type="hidden"
+                   id="posterTemplate"
+                   value="nature">
+
+        </section>
+
+        <!-- MAIN DESIGN STUDIO -->
+
+        <div class="studio-grid">
+
+            <!-- CUSTOMIZATION PANEL -->
+
+            <section class="panel settings-panel">
+
+                <span class="section-label">
+                    STEP 02
+                </span>
+
+                <h2>⚙️ Customize Your Design</h2>
+
+                <p>
+                    Personalize every detail of your poster.
+                </p>
+
+                <!-- PRODUCT -->
+
+                <div class="settings-group">
+
+                    <h3>📦 Product Information</h3>
+
+                    <label for="posterProduct">
+                        Select Saved Product
+                    </label>
+
+                    <select id="posterProduct">
+
+                        <option value="">
+                            Choose your product
+                        </option>
+
+                    </select>
+
+                    <label for="posterBrand">
+                        Brand / Farm Name
+                    </label>
+
+                    <input type="text"
+                           id="posterBrand"
+                           maxlength="60"
+                           placeholder="Example: Green Valley Farms">
+
+                    <label for="posterTagline">
+                        Marketing Tagline
+                    </label>
+
+                    <input type="text"
+                           id="posterTagline"
+                           maxlength="100"
+                           placeholder="Freshness delivered naturally">
+
+                </div>
+
+                <!-- PRODUCT PHOTO -->
+
+                <div class="settings-group">
+
+                    <h3>📸 Product Photography</h3>
+
+                    <div class="upload-box">
+
+                        <span class="upload-icon">
+                            📷
+                        </span>
+
+                        <h4>Upload Product Image</h4>
+
+                        <p>
+                            Choose a clear and attractive
+                            product photograph.
+                        </p>
+
+                        <input type="file"
+                               id="productImage"
+                               accept="image/*">
+
+                        <img id="imagePreview"
+                             alt="Product photo preview"
+                             hidden>
+
+                    </div>
+
+                </div>
+
+                <!-- LANGUAGE AND SIZE -->
+
+                <div class="settings-group">
+
+                    <h3>🌐 Language & Format</h3>
+
+                    <label for="posterLanguage">
+                        Poster Language
+                    </label>
+
+                    <select id="posterLanguage">
+
+                        <option value="English">
+                            English
+                        </option>
+
+                        <option value="Marathi">
+                            मराठी
+                        </option>
+
+                        <option value="Hindi">
+                            हिंदी
+                        </option>
+
+                    </select>
+
+                    <label for="posterSize">
+                        Social Media Format
+                    </label>
+
+                    <select id="posterSize">
+
+                        <option value="square">
+                            Instagram Post - 1080 × 1080
+                        </option>
+
+                        <option value="story">
+                            Instagram Story - 1080 × 1920
+                        </option>
+
+                        <option value="landscape">
+                            Facebook Post - 1200 × 630
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- CUSTOM COLORS -->
+
+                <div class="settings-group">
+
+                    <h3>🎨 Custom Color Palette</h3>
+
+                    <label class="checkbox-label">
+
+                        <input type="checkbox"
+                               id="customColors">
+
+                        Enable Custom Colors
+
+                    </label>
+
+                    <div class="color-grid">
+
+                        <div>
+
+                            <label for="primaryColor">
+                                Primary Color
+                            </label>
+
+                            <input type="color"
+                                   id="primaryColor"
+                                   value="#14532d">
+
+                        </div>
+
+                        <div>
+
+                            <label for="secondaryColor">
+                                Secondary Color
+                            </label>
+
+                            <input type="color"
+                                   id="secondaryColor"
+                                   value="#86efac">
+
+                        </div>
+
+                        <div>
+
+                            <label for="accentColor">
+                                Accent Color
+                            </label>
+
+                            <input type="color"
+                                   id="accentColor"
+                                   value="#facc15">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SPECIAL OFFER -->
+
+                <div class="settings-group">
+
+                    <h3>🔥 Special Offers</h3>
+
+                    <label class="checkbox-label">
+
+                        <input type="checkbox"
+                               id="showDiscount">
+
+                        Show Discount Badge
+
+                    </label>
+
+                    <label for="discountValue">
+                        Discount Percentage
+                    </label>
+
+                    <input type="number"
+                           id="discountValue"
+                           min="1"
+                           max="90"
+                           value="10">
+
+                    <label for="offerText">
+                        Special Offer Text
+                    </label>
+
+                    <input type="text"
+                           id="offerText"
+                           maxlength="60"
+                           placeholder="Limited Time Offer">
+
+                </div>
+
+                <!-- CONTACT DETAILS -->
+
+                <div class="settings-group">
+
+                    <h3>📞 Customer Contact</h3>
+
+                    <label for="posterContact">
+                        Public Contact Number
+                    </label>
+
+                    <input type="tel"
+                           id="posterContact"
+                           placeholder="Enter business contact number">
+
+                    <label for="callToAction">
+                        Call To Action
+                    </label>
+
+                    <select id="callToAction">
+
+                        <option value="order">
+                            Order Now
+                        </option>
+
+                        <option value="contact">
+                            Contact Us
+                        </option>
+
+                        <option value="buy">
+                            Buy Fresh Today
+                        </option>
+
+                        <option value="book">
+                            Book Your Order
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- GENERATE BUTTON -->
+
+                <button type="button"
+                        class="generate-btn"
+                        onclick="generatePoster()">
+
+                    ✨ Generate Premium Poster
+
+                </button>
+
+                <p id="posterStatus"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </section>
+
+            <!-- LIVE PREVIEW -->
+
+            <section class="panel preview-panel">
+
+                <span class="section-label">
+                    STEP 03
+                </span>
+
+                <h2>👁️ Your Creative Preview</h2>
+
+                <p>
+                    Preview your customized marketing design.
+                </p>
+
+                <div class="preview-toolbar">
+
+                    <span class="live-indicator">
+                        ● Poster Preview
+                    </span>
+
+                    <span id="canvasSize">
+                        1080 × 1080
+                    </span>
+
+                </div>
+
+                <div class="canvas-container">
+
+                    <canvas id="posterCanvas"
+                            width="1080"
+                            height="1080"
+                            aria-label="Marketing poster preview">
+
+                    </canvas>
+
+                </div>
+
+                <div class="poster-actions">
+
+                    <button type="button"
+                            id="downloadBtn"
+                            class="download-btn"
+                            onclick="downloadPoster()"
+                            disabled>
+
+                        📥 Download HD PNG
+
+                    </button>
+
+                    <button type="button"
+                            id="shareBtn"
+                            class="share-btn"
+                            onclick="sharePoster()"
+                            disabled>
+
+                        📱 Share Poster
+
+                    </button>
+
+                    <button type="button"
+                            class="reset-btn"
+                            onclick="resetPoster()">
+
+                        🔄 Reset Design
+
+                    </button>
+
+                </div>
+
+                <div class="design-tip">
+
+                    <h3>💡 Smart Design Tip</h3>
+
+                    <p>
+                        Use natural lighting, clear product
+                        photography and a short tagline
+                        to make your poster more attractive.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- BENEFITS -->
+
+        <section class="panel">
+
+            <h2>🌱 Designed for Every Farmer</h2>
+
+            <div class="benefits-grid">
+
+                <div class="benefit-card">
+
+                    <span>⚡</span>
+
+                    <h3>Instant Creation</h3>
+
+                    <p>
+                        Create marketing posters
+                        without design experience.
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <span>🎨</span>
+
+                    <h3>Premium Templates</h3>
+
+                    <p>
+                        Six unique creative styles
+                        for different marketing needs.
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <span>🌐</span>
+
+                    <h3>Local Languages</h3>
+
+                    <p>
+                        Connect with customers in
+                        Marathi, Hindi and English.
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <span>📱</span>
+
+                    <h3>Social Media Ready</h3>
+
+                    <p>
+                        Export high-resolution posters
+                        for digital promotion.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <h3>🌾 KrushiConnect AI</h3>
+
+            <p>From Farm to Feed</p>
+
+            <p>
+                Empowering Farmers.
+                Connecting Communities.
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="poster.js"></script>
+
+</body>

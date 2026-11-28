@@ -2,7 +2,11 @@
 // KRUSHICONNECT AI - DASHBOARD
 // ==========================================
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL =
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "localhost"
+        ? "http://127.0.0.1:5000"
+        : "https://krushiconnect-ai.onrender.com";
 
 let editingIndex = -1;
 let recognition = null;
