@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 
+const { rateLimit } = require("express-rate-limit");
 require("dotenv").config();
 
 // Import Routes
@@ -18,7 +19,40 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+// API RATE LIMITING
 
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
+const apiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 100,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many requests. Please try again later."
+    }
+});
+
+
+app.use("/api", apiLimiter);
+// AI API RATE LIMITING
+
+const aiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "AI request limit reached. Please try again later."
+    }
+});
+
+app.use("/api/ai", aiLimiter);
+app.use("/api/advisor", aiLimiter);
 // Home Route
 
 app.get("/", (req, res) => {
@@ -65,7 +99,7 @@ app.use((err, req, res, next) => {
 
 // Start Server
 
-app.listen(PORT, "127.0.0.1", () => {
+app.listen(PORT, "0.0.0.0", () => {
 
     console.log("==================================");
     console.log("KrushiConnect AI Backend Running");

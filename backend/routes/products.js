@@ -10,6 +10,18 @@ const filePath = path.join(
     "../data/products.json"
 );
 
+// AUTOMATIC DATA FOLDER AND FILE CREATION
+
+const dataDir = path.dirname(filePath);
+
+if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+}
+
+if (!fs.existsSync(filePath)) {
+    fs.writeFileSync(filePath, "[]", "utf8");
+    console.log("Product data file created successfully");
+}
 
 // READ PRODUCTS FROM FILE
 
