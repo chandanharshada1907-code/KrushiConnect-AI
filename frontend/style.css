@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8faf5;
+    color: #183c25;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: white;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #183c25;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background: #287a43;
+    color: white;
+    padding: 14px 24px;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #19592e;
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 8%;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.badge {
+    background: #dcefdc;
+    padding: 10px 18px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+.hero h1 {
+    font-size: 80px;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #399b54;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    color: #58685c;
+}
+
+.hero-image {
+    font-size: 200px;
+}
+
+.features {
+    text-align: center;
+    padding: 70px 7%;
+    background: white;
+}
+
+.features h2,
+.about h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    padding: 30px 20px;
+    border-radius: 18px;
+    background: #f2f8ef;
+    border: 1px solid #dce8d9;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h1 {
+    font-size: 45px;
+}
+
+.card h3 {
+    margin: 15px 0;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.about {
+    text-align: center;
+    padding: 70px 10%;
+}
+
+footer {
+    background: #183c25;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 50px;
+    }
+
+    .hero-image {
+        font-size: 120px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================
+   PROFESSIONAL LOADING ANIMATION
+========================================== */
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: #f0fdf4;
+    border-radius: 15px;
+    gap: 15px;
+}
+
+.loading-spinner {
+    width: 45px;
+    height: 45px;
+    border: 5px solid #dcfce7;
+    border-top: 5px solid #16a34a;
+    border-radius: 50%;
+    animation: krushiSpin 1s linear infinite;
+}
+
+@keyframes krushiSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    color: #166534;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.generation-badge {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.fallback-badge {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation: none;
+    }
+}
